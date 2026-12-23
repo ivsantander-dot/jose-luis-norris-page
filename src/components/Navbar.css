@@ -1,0 +1,442 @@
+
+/* ==============================
+   NAVBAR PRINCIPAL
+================================= */
+
+.navbar-school {
+  background-color: var(--color-primary);
+  width: 100%;
+  position: relative;
+  z-index: 1000;
+  font-family: var(--font-primary);
+}
+
+.navbar-container {
+  max-width: 1600px;
+  width: 100%;
+  min-height: 85px;
+  margin: 0 auto;
+  padding: 15px 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+/* ==============================
+   LOGO Y NOMBRE DEL COLEGIO
+================================= */
+
+.navbar-school .navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 0;
+  padding: 0;
+
+  color: white;
+  text-decoration: none;
+  flex-shrink: 0;
+
+  transition: color 0.3s ease;
+}
+
+.navbar-school .navbar-brand:hover {
+  color: var(--color-accent);
+}
+
+.navbar-logo {
+  width: 65px;
+  height: 65px;
+
+  object-fit: contain;
+  flex-shrink: 0;
+
+  transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover .navbar-logo {
+  transform: scale(1.05);
+}
+
+.navbar-title {
+  display: flex;
+  flex-direction: column;
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  line-height: 1.4;
+}
+
+.navbar-title strong {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ==============================
+   ENLACES DE NAVEGACIÓN
+================================= */
+
+.navbar-links {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 20px;
+}
+
+.navbar-links > a,
+.dropdown-trigger {
+  color: white;
+  text-decoration: none;
+
+  font-family: var(--font-primary);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  line-height: 1.5;
+
+  white-space: nowrap;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  transition: color 0.3s ease;
+}
+
+.navbar-links > a:hover,
+.dropdown-trigger:hover {
+  color: var(--color-accent);
+}
+
+/* ==============================
+   MENÚ DESPLEGABLE
+================================= */
+
+.navbar-dropdown {
+  position: relative;
+}
+
+.dropdown-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+}
+
+/* Estado cerrado del dropdown */
+
+.school-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1001;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 250px;
+  padding: 8px 0;
+  margin: 0;
+
+  background-color: white;
+  border: none;
+  border-radius: 8px;
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  pointer-events: none;
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    visibility 0s linear 0.35s;
+}
+
+/* Estado abierto del dropdown */
+
+/* Estado cerrado del dropdown */
+
+.school-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1001;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 250px;
+  padding: 8px 0;
+  margin: 0;
+
+  background-color: white;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+
+  /* Animación de apertura y cierre */
+
+  opacity: 0;
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0 round 8px);
+  transform: translateY(-8px);
+  pointer-events: none;
+
+  transition:
+    clip-path 0.5s ease,
+    transform 0.5s ease,
+    opacity 0.4s ease,
+    visibility 0s linear 0.5s;
+}
+
+/* Estado abierto del dropdown */
+
+/* Estado cerrado del dropdown */
+
+.school-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1001;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 250px;
+  padding: 8px 0;
+  margin: 0;
+
+  background-color: white;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+
+  /* Animación de apertura y cierre */
+
+  opacity: 0;
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0 round 8px);
+  transform: translateY(-8px);
+  pointer-events: none;
+
+  transition:
+    clip-path 0.5s ease,
+    transform 0.5s ease,
+    opacity 0.4s ease,
+    visibility 0s linear 0.5s;
+}
+
+/* Estado abierto del dropdown */
+
+.school-dropdown-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  clip-path: inset(0 0 0 0 round 8px);
+  transform: translateY(0);
+  pointer-events: auto;
+
+  transition:
+    clip-path 0.5s ease,
+    transform 0.5s ease,
+    opacity 0.4s ease,
+    visibility 0s;
+}
+/* Enlaces del dropdown */
+
+.school-dropdown-menu a {
+  display: block;
+  padding: 12px 18px;
+
+  color: var(--color-primary);
+  text-decoration: none;
+
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  line-height: 1.5;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.school-dropdown-menu a:hover {
+  background-color: var(--color-background);
+}
+
+/* Color amarillo cuando el dropdown está abierto */
+
+.dropdown-trigger[aria-expanded="true"] {
+  color: var(--color-accent);
+}
+
+/* Animación de la flecha */
+
+.dropdown-trigger svg {
+  flex-shrink: 0;
+  transition: transform 0.35s ease;
+}
+
+.dropdown-trigger[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+/* ==============================
+   BOTÓN MENÚ RESPONSIVE
+================================= */
+
+.navbar-toggle {
+  display: none;
+
+  background: none;
+  border: none;
+  color: white;
+
+  padding: 5px;
+  cursor: pointer;
+
+  transition: color 0.3s ease;
+}
+
+.navbar-toggle:hover {
+  color: var(--color-accent);
+}
+
+/* ==============================
+   ACCESIBILIDAD
+================================= */
+
+.navbar-school a:focus-visible,
+.navbar-school button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+/* ==============================
+   RESPONSIVE - TABLETS
+================================= */
+
+@media (max-width: 1350px) {
+
+  .navbar-container {
+    flex-wrap: wrap;
+    min-height: 75px;
+    padding: 12px 25px;
+    gap: 15px;
+  }
+
+  .navbar-toggle {
+    display: block;
+  }
+
+  .navbar-links {
+    display: none;
+    flex: 0 0 100%;
+    width: 100%;
+
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .navbar-links.active {
+    display: flex;
+  }
+
+  .navbar-links > a,
+  .dropdown-trigger {
+    width: 100%;
+    padding: 14px 5px;
+    white-space: normal;
+  }
+
+  .dropdown-trigger {
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  /* Dropdown cerrado en dispositivos móviles */
+
+  .school-dropdown-menu {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    max-height: 0;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+
+    transition:
+      max-height 0.5s ease,
+      clip-path 0.5s ease,
+      transform 0.5s ease,
+      opacity 0.4s ease,
+      padding 0.5s ease,
+      visibility 0s linear 0.5s;
+  }
+
+  .school-dropdown-menu.is-open {
+    max-height: 300px;
+    padding: 8px 0;
+
+    transition:
+      max-height 0.5s ease,
+      clip-path 0.5s ease,
+      transform 0.5s ease,
+      opacity 0.4s ease,
+      padding 0.5s ease,
+      visibility 0s;
+  }
+}
+
+/* ==============================
+   RESPONSIVE - CELULARES
+================================= */
+
+@media (max-width: 576px) {
+
+  .navbar-container {
+    padding: 12px 15px;
+    min-height: 70px;
+    gap: 10px;
+  }
+
+  .navbar-logo {
+    width: 50px;
+    height: 50px;
+  }
+
+  .navbar-title {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .navbar-title strong {
+    font-size: 14px;
+    letter-spacing: 0.3px;
+  }
+
+  .navbar-links > a,
+  .dropdown-trigger {
+    font-size: 15px;
+  }
+
+  .school-dropdown-menu a {
+    font-size: 14px;
+  }
+}
+
+/* ==============================
+   REDUCIR ANIMACIONES
+================================= */
