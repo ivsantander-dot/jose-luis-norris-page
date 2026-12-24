@@ -1,4 +1,5 @@
 import Hero from '../components/Hero';
+import NoticiasSection from '../components/NoticiasSection';
 
 function Home() {
   return (
@@ -7,11 +8,8 @@ function Home() {
       {/* HERO SECTION */}
       <Hero />
 
-      {/* Próximamente: sección de presentación */}
-
-      {/* Próximamente: noticias destacadas */}
-
-      {/* Próximamente: accesos rápidos */}
+      {/* ÚLTIMAS NOTICIAS */}
+      <NoticiasSection />
 
     </main>
   );
