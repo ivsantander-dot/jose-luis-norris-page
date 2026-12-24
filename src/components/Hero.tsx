@@ -97,6 +97,7 @@ function Hero() {
       <div className="norris-heading">
 
         <h1>Colegio José Luis Norris</h1>
+        <p>Donde hay buena educación, no hay distinción de clases</p>
 
       </div>
 
