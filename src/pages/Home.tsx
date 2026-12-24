@@ -1,4 +1,5 @@
 import Hero from '../components/Hero';
+import Bienvenida from '../components/Bienvenida';
 import NoticiasSection from '../components/NoticiasSection';
 
 function Home() {
@@ -7,7 +8,10 @@ function Home() {
 
       {/* HERO SECTION */}
       <Hero />
-
+      
+      {/* BIENVENIDA */}
+      <Bienvenida />
+      
       {/* ÚLTIMAS NOTICIAS */}
       <NoticiasSection />
 

@@ -182,8 +182,6 @@
 
   margin-bottom: 24px;
 
-  /* Limitar resumen a tres líneas */
-
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -319,4 +317,18 @@
   .noticias-footer {
     margin-top: 35px;
   }
+}
+
+/* ==============================
+   CENTRAR ÚLTIMA NOTICIA
+================================= */
+
+@media (min-width: 651px) and (max-width: 992px) {
+
+  .noticias-grid > .noticia-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 12px);
+  }
+
 }
