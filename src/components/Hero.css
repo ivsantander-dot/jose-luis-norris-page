@@ -1,0 +1,300 @@
+/* ==============================
+   HERO PRINCIPAL
+================================= */
+
+.norris-hero {
+  --gold: var(--color-accent, #F5C542);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  min-height: clamp(420px, 70svh, 800px);
+  padding: 90px 80px;
+
+  background: radial-gradient(
+    ellipse at 75% 0%,
+    #386992,
+    var(--color-primary, #102747) 75%
+  );
+
+  color: white;
+  font-family: var(--font-primary, sans-serif);
+}
+
+/* ==============================
+   FOTOGRAFÍAS DEL CARRUSEL
+================================= */
+
+.norris-photo,
+.norris-hero::before {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+}
+
+.norris-photo {
+  z-index: -2;
+
+  object-fit: cover;
+  object-position: center;
+
+  opacity: 0;
+
+  transition: opacity 0.8s ease;
+}
+
+/* Fotografía activa */
+
+.norris-photo.is-current {
+  opacity: 1;
+}
+
+/* ==============================
+   FILTRO OSCURO
+================================= */
+
+.norris-hero::before {
+  content: '';
+  z-index: -1;
+
+  background: linear-gradient(
+    180deg,
+    rgba(6, 23, 44, 0.27),
+    rgba(6, 23, 44, 0.60) 50%,
+    rgba(6, 23, 44, 0.80)
+  );
+}
+
+/* ==============================
+   CONTENIDO PRINCIPAL
+================================= */
+
+.norris-heading {
+  text-align: center;
+
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.33);
+
+  animation: norris-rise 0.85s ease-out both;
+}
+
+/* Texto superior */
+
+.norris-heading p {
+  margin: 0 0 14px;
+
+  font-size: clamp(0.75rem, 1.2vw, 0.95rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+
+  color: white;
+}
+
+/* Título principal */
+
+.norris-heading h1 {
+  margin: 0;
+
+  color: white;
+
+  font-size: clamp(2.2rem, 5.2vw, 5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+
+  text-wrap: balance;
+}
+
+/* Línea amarilla decorativa */
+
+.norris-heading::after {
+  content: '';
+
+  display: block;
+
+  width: 64px;
+  height: 4px;
+
+  margin: 26px auto 0;
+
+  background-color: var(--gold);
+  border-radius: 4px;
+}
+
+/* ==============================
+   ANIMACIÓN DE ENTRADA
+================================= */
+
+@keyframes norris-rise {
+
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==============================
+   BOTONES DEL CARRUSEL
+================================= */
+
+.norris-hero button {
+  display: grid;
+  place-items: center;
+
+  flex: 0 0 44px;
+
+  width: 44px;
+  height: 44px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: transparent;
+  color: white;
+
+  cursor: pointer;
+
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+/* ==============================
+   FLECHAS DE NAVEGACIÓN
+================================= */
+
+.norris-hero .norris-prev,
+.norris-hero .norris-next {
+  position: absolute;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  background-color: rgba(8, 28, 53, 0.65);
+}
+
+/* Flecha izquierda */
+
+.norris-prev {
+  left: 3%;
+}
+
+/* Flecha derecha */
+
+.norris-next {
+  right: 3%;
+}
+
+/* Efecto hover */
+
+.norris-hero button:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--gold);
+}
+
+/* ==============================
+   CONTROLES INFERIORES
+================================= */
+
+.norris-controls {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+
+  max-width: 94%;
+  overflow-x: auto;
+
+  background-color: rgba(8, 28, 53, 0.74);
+
+  border-radius: 28px;
+}
+
+/* ==============================
+   INDICADORES DEL CARRUSEL
+================================= */
+
+.norris-dot::before {
+  content: '';
+
+  width: 9px;
+  height: 9px;
+
+  border-radius: 8px;
+
+  background-color: currentColor;
+
+  transition:
+    width 0.35s ease,
+    background-color 0.35s ease;
+}
+
+/* Indicador activo */
+
+.norris-dot[aria-current]::before {
+  width: 26px;
+  background-color: var(--gold);
+}
+
+/* ==============================
+   ACCESIBILIDAD
+================================= */
+
+.norris-hero button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -3px;
+}
+
+/* ==============================
+   RESPONSIVE - CELULARES
+================================= */
+
+@media (max-width: 700px) {
+
+  .norris-hero {
+    min-height: max(350px, 50svh);
+    padding: 72px 18px 106px;
+  }
+
+  .norris-hero .norris-prev,
+  .norris-hero .norris-next {
+    top: auto;
+    bottom: 18px;
+
+    transform: none;
+  }
+
+  .norris-controls {
+    bottom: 18px;
+    max-width: calc(100% - 120px);
+  }
+
+  .norris-heading h1 {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .norris-heading p {
+    font-size: 12px;
+    letter-spacing: 3px;
+  }
+}
